@@ -1,4 +1,3 @@
-"""Небольшая часть проекта с NumPy."""
 import numpy as np
 
 
@@ -14,7 +13,6 @@ def show_numpy(rows):
     above_average = popularity[popularity > popularity.mean()]
     print("Количество треков выше средней популярности:", len(above_average))
 
-    # Таблица из двух числовых столбцов: популярность и длительность.
     table = np.column_stack((popularity, duration))
     print("Форма таблицы (строки, столбцы):", table.shape)
     print("Первые три строки и два столбца:")

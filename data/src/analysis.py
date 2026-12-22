@@ -1,4 +1,3 @@
-"""Основной файл: расчёты, NumPy и графики."""
 import sys
 from pathlib import Path
 from collections import defaultdict
@@ -15,14 +14,12 @@ CHARTS_DIR = PROJECT_DIR / "charts"
 
 
 def average(numbers):
-    """Считает среднее значение списка чисел."""
     if not numbers:
         return 0
     return sum(numbers) / len(numbers)
 
 
 def group_values(rows, category_column, number_column):
-    """Собирает числовые значения по категориям."""
     groups = defaultdict(list)
     for row in rows:
         groups[row[category_column]].append(float(row[number_column]))
@@ -36,7 +33,6 @@ def to_bool(value):
 def make_charts(rows, genre_averages):
     CHARTS_DIR.mkdir(exist_ok=True)
 
-    # 1. Линия: средняя популярность по жанрам (не по времени!).
     ordered_genres = sorted(genre_averages)
     line_values = [genre_averages[g] for g in ordered_genres]
     fig, ax = plt.subplots(figsize=(14, 5))
@@ -49,7 +45,6 @@ def make_charts(rows, genre_averages):
     fig.savefig(CHARTS_DIR / "01_line_by_genre.png", dpi=160)
     plt.close(fig)
 
-    # 2. Столбцы: 15 жанров с самой высокой средней популярностью.
     top = sorted(genre_averages.items(), key=lambda item: item[1], reverse=True)[:15]
     fig, ax = plt.subplots(figsize=(11, 6))
     ax.bar([x[0] for x in top], [x[1] for x in top])
@@ -62,7 +57,6 @@ def make_charts(rows, genre_averages):
     fig.savefig(CHARTS_DIR / "02_genre_bar.png", dpi=160)
     plt.close(fig)
 
-    # 3. Гистограмма популярности.
     popularity = [float(row["popularity"]) for row in rows]
     fig, ax = plt.subplots(figsize=(9, 5))
     ax.hist(popularity, bins=20, edgecolor="black")
@@ -73,7 +67,6 @@ def make_charts(rows, genre_averages):
     fig.savefig(CHARTS_DIR / "03_popularity_hist.png", dpi=160)
     plt.close(fig)
 
-    # 4. Точечный график: длительность и популярность.
     durations = [float(row["duration_ms"]) / 60000 for row in rows]
     fig, ax = plt.subplots(figsize=(9, 5))
     ax.scatter(durations, popularity, alpha=0.15, s=8)
@@ -102,12 +95,9 @@ def main():
     explicit_yes = [float(r["popularity"]) for r in rows if to_bool(r["explicit"])]
     explicit_no = [float(r["popularity"]) for r in rows if not to_bool(r["explicit"])]
 
-    # Дополнительный показатель, которого нет в исходном CSV:
-    # длительность каждого трека в минутах.
     duration_minutes = [value / 60000 for value in durations_ms]
     average_duration = average(duration_minutes)
 
-    # Для сравнения категорий считаем среднюю популярность по каждому жанру.
     top_genres = sorted(genre_averages.items(), key=lambda item: item[1], reverse=True)[:10]
 
     answers = [

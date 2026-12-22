@@ -1,4 +1,3 @@
-"""Загрузка CSV без pandas — используем стандартный модуль csv."""
 import csv
 from pathlib import Path
 
@@ -7,10 +6,9 @@ CSV_PATH = PROJECT_DIR / "data" / "source.csv"
 
 
 def load_data():
-    """Возвращает список словарей: одна строка CSV = один словарь."""
     if not CSV_PATH.exists():
         raise FileNotFoundError(
-            f"Не найден файл {CSV_PATH}. Скачай CSV с Kaggle и положи его в data/source.csv"
+            f"Не найден файл {CSV_PATH}."
         )
 
     with CSV_PATH.open("r", encoding="utf-8-sig", newline="") as file:
